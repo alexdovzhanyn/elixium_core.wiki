@@ -10,6 +10,7 @@ Let's cover the folders and locations of important bits of code, along with a sm
 │   │     ├── wallet/
 │   ├── config/
 │   ├── core/
+│   ├── .keys/
 │   ├── .utxo/
 │   └── .chaindata/
 ```
@@ -25,6 +26,9 @@ The `wallet/` directory contains the wallet functionality, which allows for the 
 
 ### Chaindata and Utxo
 The `.chaindata/` directory is a hidden directory within the project root. This directory is the storage directory of LevelDB, which is the key/value store we use to manage the blockchain. Every block in the blockchain is stored in this directory, in binary format. The same goes for the `.utxo` hidden directory, except it's purpose is to store transaction outputs that haven't been spent yet (which speeds up validation considerably, versus if the blockchain was searched for the UTXO for the verification of each transaction)
+
+### Keys
+The `.keys/` directory stores all private keys that a user owns. The each file in this directory stores a different key, and the filename of each key is its public key in hex.
 
 ## Basic Application Flow
 Let's look at a high-level, step-by-step description of how the blockchain works. Assuming you run `mix miner`, what happens is:
