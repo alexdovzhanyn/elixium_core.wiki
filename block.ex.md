@@ -1,14 +1,4 @@
-## Block
 This file is responsible for storing all the functions related to blocks.
-
-index: nil,
-    hash: nil,
-    previous_hash: nil,
-    difficulty: nil,
-    nonce: 0,
-    timestamp: nil,
-    merkle_root: nil,
-    transactions: []
 
 ### Index
 The index is an integer value that determines the position of the block within the chain. This is similar to how a database has an "id" field, which it uses to index the values in it. The index of a block must be exactly 1 higher than the block before it. It's important to note that our chain is reverse sorted, due to how Elixir handles list modification; it is exponentially more computationally intensive to add an item to the end of the list, while it is very easy to add to the beginning of the list. Because of this, the first block in the chain will always be the latest, and the last block in the chain will always be the genesis block. **An index is not necessarily unique.** Because an index is just the representation of the location of the block within the chain, when 2 miners mine a block at the same time, if a fork is successfully created, _both block indexes will be the same_. 
