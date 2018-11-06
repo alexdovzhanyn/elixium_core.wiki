@@ -1,0 +1,1 @@
+There's currently no way to run a decentralized application on Elixium. We'll update this guide once there's a way.
